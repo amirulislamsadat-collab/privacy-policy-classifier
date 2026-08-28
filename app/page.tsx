@@ -127,7 +127,7 @@ export default function Home() {
       <footer>
         Model: BERT Base (bert-base-uncased, partially fine-tuned — top 2 of 12 encoder
         layers + classifier head), evaluated under a policy-disjoint train/test split to
-        avoid boilerplate leakage. Test macro-F1 0.6914, accuracy 0.7116 on OPP-115. This
+        avoid boilerplate leakage. Test macro-F1 0.6987, accuracy 0.7159 on OPP-115. This
         tool is an exploratory research demo, not a compliance, legal, or safety verdict
         about any policy or company.
       </footer>
