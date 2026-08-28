@@ -76,7 +76,15 @@ Then in Vercel:
 2. Framework preset: Next.js (auto-detected). Root Directory: leave as `.` (repo
   root), since this repo *is* the app — no need to set a subdirectory.
 3. No environment variables are required.
-4. Deploy. The model files are bundled into the serverless function automatically via
+4. **Before or right after the first deploy, enable Git LFS**: project **Settings** →
+  **Git** → toggle **Git LFS** on. This is off by default on every new Vercel
+  project and is *not* optional here — without it, Vercel checks out the ~130-byte
+  LFS *pointer* file instead of the real 110MB ONNX weights, and every prediction
+  fails at runtime with `Load model from .../model_quantized.onnx failed: Protobuf
+  parsing failed` (confirmed the hard way on the first deploy of this app). Vercel
+  requires a fresh redeploy after flipping this toggle — **Deployments** → **⋯** on
+  the latest one → **Redeploy**.
+5. The model files are bundled into the serverless function automatically via
   `outputFileTracingIncludes` in `next.config.js` — no manual upload step, and this
   has been verified locally (`npm run build` + inspecting the `.next` file trace
   confirms `models/**` and the correct `onnxruntime-node` native binary are included).

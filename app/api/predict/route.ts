@@ -25,11 +25,6 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(result);
   } catch (err) {
     console.error("Classification failed:", err);
-    // TEMPORARY: surface the real error in the response for debugging the first
-    // deploy. Revert to a generic message once this is confirmed working — a
-    // stack trace in an API response is fine for a course demo, not for anything
-    // handling sensitive data.
-    const detail = err instanceof Error ? { message: err.message, stack: err.stack } : { raw: String(err) };
-    return NextResponse.json({ error: "Classification failed on the server.", detail }, { status: 500 });
+    return NextResponse.json({ error: "Classification failed on the server." }, { status: 500 });
   }
 }
